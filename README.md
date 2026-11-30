@@ -44,6 +44,33 @@ flowchart LR
 `%% # chapter` and `%% > narration` are Mermaid comments: the same block still renders as a plain diagram elsewhere. A
 mistake in the text shows its line where the explainer would be. Everything runs locally.
 
+## DNA notation: ```` ```dna ````
+
+A ```` ```dna ```` block — a DNA text, `apiVersion`, `kind`, `metadata`, `spec` — is checked against its Kind and drawn by it,
+like a ```` ```mermaid ```` block on a page: a **Fluxo** as its phases and arrows, a **Quest** as its steps and reward. A text
+the Kind refuses shows each line to fix, all at once.
+
+````markdown
+```dna
+apiVersion: github.com/ruinosus/keepforge/v1
+kind: Quest
+metadata:
+  name: primeira-cioba
+spec:
+  title: Primeira cioba
+  giver: Zé
+  steps:
+    - {goal: pescar, target: cioba, count: 3}
+  reward: {xp: 50}
+```
+````
+
+**DNA: Present** (the ▶ on the editor's title, in a Markdown file or a `.dna.yaml`) shows the DNA as slides: each block
+whole, then one slide per phase or step, lit and told. ← and → move; the slides follow the edits.
+
+The drawing comes from DNA's renderer ([ruinosus/dna](https://github.com/ruinosus/dna), `dna-render.global.js` with the
+keepforge Kinds), copied into `vendor/`.
+
 Blocks written before DNA — ```` ```chalk-talk ```` and ```` ```chalk-mermaid ```` — still work.
 
 ## The syntax, lit in the editor
@@ -65,8 +92,8 @@ Not in the Marketplace yet:
 
 ```
 npm install
-npm run package                                  # dna-0.3.0.vsix
-code --install-extension dna-0.3.0.vsix
+npm run package                                  # dna-0.6.0.vsix
+code --install-extension dna-0.6.0.vsix
 ```
 
 Coming from Chalk Talk: uninstall it first (`code --uninstall-extension ruinosus.chalk-talk`), or both light `.chalk`.
