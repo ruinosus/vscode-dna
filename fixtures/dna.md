@@ -2,7 +2,7 @@
 
 ```dna
 apiVersion: github.com/ruinosus/keepforge/v1
-kind: Fluxo
+kind: Flow
 metadata:
   name: pescaria
 spec:
@@ -12,11 +12,11 @@ spec:
     - id: lancar
       secs: 0.8
       input: segurar
-      camera: {shot: ombro, fov: 70}
+      camera: {shot: over-shoulder, fov: 70}
       next: [espera]
     - id: espera
       secs: "3-9"
-      camera: {shot: aberto, fov: 80}
+      camera: {shot: wide, fov: 80}
       next: [fisgada]
     - id: fisgada
       secs: 1.2
@@ -30,7 +30,7 @@ spec:
       next: [captura, escape]
     - id: captura
       secs: 1.5
-      camera: {shot: aberto, fov: 70}
+      camera: {shot: wide, fov: 70}
       end: true
     - id: escape
       secs: 1
@@ -50,9 +50,9 @@ spec:
   requires:
     - primeira-pescaria
   steps:
-    - {goal: ir, target: recife}
-    - {goal: pescar, target: cioba, count: 3}
-    - {goal: entregar, target: cioba, count: 3}
+    - {goal: go, target: recife}
+    - {goal: fish, target: cioba, count: 3}
+    - {goal: deliver, target: cioba, count: 3}
   reward:
     xp: 50
     coins: 20
@@ -63,7 +63,7 @@ spec:
 
 ```dna
 apiVersion: github.com/ruinosus/keepforge/v1
-kind: Fluxo
+kind: Flow
 metadata:
   name: pescaria
 spec:

@@ -47,7 +47,7 @@ mistake in the text shows its line where the explainer would be. Everything runs
 ## DNA notation: ```` ```dna ````
 
 A ```` ```dna ```` block — a DNA text, `apiVersion`, `kind`, `metadata`, `spec` — is checked against its Kind and drawn by it,
-like a ```` ```mermaid ```` block on a page: a **Fluxo** as its phases and arrows, a **Quest** as its steps and reward. A text
+like a ```` ```mermaid ```` block on a page: a **Flow** as its phases and arrows, a **Quest** as its steps and reward. A text
 the Kind refuses shows each line to fix, all at once.
 
 ````markdown
@@ -60,7 +60,7 @@ spec:
   title: Primeira cioba
   giver: Zé
   steps:
-    - {goal: pescar, target: cioba, count: 3}
+    - {goal: fish, target: cioba, count: 3}
   reward: {xp: 50}
 ```
 ````
@@ -68,8 +68,10 @@ spec:
 **DNA: Present** (the ▶ on the editor's title, in a Markdown file or a `.dna.yaml`) shows the DNA as slides: each block
 whole, then one slide per phase or step, lit and told. ← and → move; the slides follow the edits.
 
-The drawing comes from DNA's renderer ([ruinosus/dna](https://github.com/ruinosus/dna), `dna-render.global.js` with the
-keepforge Kinds, [v2.7.0](https://github.com/ruinosus/dna/releases/tag/v2.7.0)), copied into `vendor/`.
+The drawing comes from DNA's renderer ([ruinosus/dna](https://github.com/ruinosus/dna)
+[v2.14.0](https://github.com/ruinosus/dna/releases/tag/v2.14.0): `dna-render.global.js`, and `dna-games.global.js` with
+the game Kinds — Flow, Quest, Fishing, Album, Map, Event, Save…), copied into `vendor/`. DNA's names are English since
+2.13.0: a block written with the old ones (Fluxo, `goal: pescar`…) is refused with the hint `run dna migrate-names`.
 
 Blocks written before DNA — ```` ```chalk-talk ```` and ```` ```chalk-mermaid ```` — still work.
 

@@ -1,8 +1,8 @@
 {
   "name": "dna",
   "displayName": "DNA",
-  "description": "DNA in the Markdown preview: ```dna blocks drawn by their Kind (Fluxo, Quest) and shown as slides with DNA: Present; explainers that draw themselves from a visual-explainer or visual-explainer-mermaid block — and the syntax lit in the editor.",
-  "version": "0.6.0",
+  "description": "DNA in the Markdown preview: ```dna blocks drawn by their Kind (Flow, Quest, Fishing, Map…) and shown as slides with DNA: Present; explainers that draw themselves from a visual-explainer or visual-explainer-mermaid block — and the syntax lit in the editor.",
+  "version": "0.7.0",
   "publisher": "ruinosus",
   "license": "MIT",
   "repository": {
@@ -33,6 +33,7 @@
     "markdown.previewScripts": [
       "./media/mount.global.js",
       "./media/dna-render.global.js",
+      "./media/dna-games.global.js",
       "./media/dna.global.js"
     ],
     "markdown.previewStyles": [

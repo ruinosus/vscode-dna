@@ -20,6 +20,7 @@ export function present(context: vscode.ExtensionContext) {
 <link rel="stylesheet" href="${w.asWebviewUri(vscode.Uri.joinPath(media, 'present.css'))}"></head>
 <body><main id="slide"></main><footer><button id="prev" aria-label="Previous">←</button><span id="count"></span><button id="next" aria-label="Next">→</button></footer>
 <script nonce="${nonce}" src="${w.asWebviewUri(vscode.Uri.joinPath(media, 'dna-render.global.js'))}"></script>
+<script nonce="${nonce}" src="${w.asWebviewUri(vscode.Uri.joinPath(media, 'dna-games.global.js'))}"></script>
 <script nonce="${nonce}" src="${w.asWebviewUri(vscode.Uri.joinPath(media, 'present.global.js'))}"></script></body></html>`
   const send = () => w.postMessage({ slides: slides(doc) })
   w.onDidReceiveMessage((m) => m === 'ready' && send(), null, context.subscriptions)
