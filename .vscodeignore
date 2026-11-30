@@ -6,3 +6,6 @@ tsconfig.json
 *.vsix
 check-grammar.mjs
 fixtures/
+check-dna.mjs
+vendor/
+present.css

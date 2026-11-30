@@ -1,0 +1,13 @@
+/* «DNA: Present»: one slide at a time, in VS Code's colours. */
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--vscode-editor-background);
+  color: var(--vscode-editor-foreground); font-family: var(--vscode-font-family); }
+#slide { flex: 1; padding: 32px 40px; font-size: 18px; }
+#slide h1 { font-size: 28px; margin: 0 0 20px; }
+footer { display: flex; gap: 16px; justify-content: center; align-items: center; padding: 12px; }
+footer button { min-width: 44px; min-height: 36px; font-size: 18px; border: 0; border-radius: 6px; cursor: pointer;
+  background: var(--vscode-button-background); color: var(--vscode-button-foreground); }
+/* stepping: the phase or step being told stands out, the rest steps back */
+.dna-stepping .dna-node, .dna-stepping .dna-steps li { opacity: .35; transition: opacity .2s; }
+.dna-stepping .dna-node.dna-lit, .dna-stepping .dna-steps li.dna-lit { opacity: 1; }
+.dna-stepping .dna-node.dna-lit rect { stroke-width: 3.5; }
+.dna-note { margin-top: 20px; font-size: 22px; font-weight: 700; }

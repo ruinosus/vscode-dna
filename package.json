@@ -1,8 +1,8 @@
 {
   "name": "dna",
   "displayName": "DNA",
-  "description": "DNA's visual explainer in the Markdown preview: explainers that draw themselves, chapter by chapter, from a visual-explainer or visual-explainer-mermaid code block — and the syntax of both lit in the editor.",
-  "version": "0.5.0",
+  "description": "DNA in the Markdown preview: ```dna blocks drawn by their Kind (Fluxo, Quest) and shown as slides with DNA: Present; explainers that draw themselves from a visual-explainer or visual-explainer-mermaid block — and the syntax lit in the editor.",
+  "version": "0.6.0",
   "publisher": "ruinosus",
   "license": "MIT",
   "repository": {
@@ -31,7 +31,9 @@
   "contributes": {
     "markdown.markdownItPlugins": true,
     "markdown.previewScripts": [
-      "./media/mount.global.js"
+      "./media/mount.global.js",
+      "./media/dna-render.global.js",
+      "./media/dna.global.js"
     ],
     "markdown.previewStyles": [
       "./media/preview.css"
@@ -96,12 +98,35 @@
           "meta.embedded.block.mermaid": "mermaid"
         }
       }
-    ]
+    ],
+    "commands": [
+      {
+        "command": "dna.present",
+        "title": "Present",
+        "category": "DNA",
+        "icon": "$(play)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "dna.present",
+          "when": "editorLangId == markdown || resourceFilename =~ /\\.dna\\.ya?ml$/",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "dna.present",
+          "when": "editorLangId == markdown || resourceFilename =~ /\\.dna\\.ya?ml$/"
+        }
+      ]
+    }
   },
   "scripts": {
     "build": "tsc --noEmit && node build.mjs",
     "package": "npm run build && npm run check && npx -y @vscode/vsce@3 package --no-dependencies",
-    "check": "node check-grammar.mjs"
+    "check": "node check-grammar.mjs && node check-dna.mjs"
   },
   "dependencies": {
     "@ruinosus/visual-explainer": "^0.23.0"
