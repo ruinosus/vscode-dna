@@ -1,5 +1,5 @@
 // The slides' script inside the «DNA: Present» panel (bundled as media/present.global.js, after media/dna-render.global.js).
-// Each ```dna block gives the whole drawing first, then one slide per Fluxo phase or Quest step: the same drawing with
+// Each ```dna block gives the whole drawing first, then one slide per Flow phase or Quest step: the same drawing with
 // that phase or step lit and told below. A text the renderer refuses is one slide with its lines to fix.
 declare function acquireVsCodeApi(): { postMessage(m: unknown): void }
 const vscode = acquireVsCodeApi()
@@ -10,7 +10,7 @@ let at = 0
 
 // what each Kind tells, one slide per item: the items, the drawing's element that shows the n-th, and its line
 const STEPS: Record<string, { items: (spec: any) => any[]; selector: string; say: (x: any, i: number) => string }> = {
-  Fluxo: {
+  Flow: {
     items: (s) => s.phases, selector: '.dna-node',
     say: (p) => [p.id, `${p.secs} s`, p.input && `✋ ${p.input}`, p.camera && `🎥 ${p.camera.shot} · FOV ${p.camera.fov}`, p.end && 'end']
       .filter(Boolean).join(' · '),

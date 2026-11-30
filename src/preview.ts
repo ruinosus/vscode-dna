@@ -1,5 +1,5 @@
 // The preview's script for ```dna blocks (bundled as media/dna.global.js, after media/dna-render.global.js): each block is checked against its Kind's schema
-// and drawn by that Kind (the renderer dispatches: Fluxo and Quest draw; a Kind it knows without a drawing says so; a text
+// and drawn by that Kind (the renderer dispatches: Flow and Quest draw; a Kind it knows without a drawing says so; a text
 // it refuses shows each line to fix). Runs again when VS Code updates the preview.
 
 function drawAll() {
