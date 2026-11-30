@@ -1,8 +1,8 @@
 {
   "name": "dna",
   "displayName": "DNA",
-  "description": "DNA in the Markdown preview: ```dna blocks drawn by their Kind (Flow, Quest, Fishing, Map…) and shown as slides with DNA: Present; explainers that draw themselves from a visual-explainer or visual-explainer-mermaid block — and the syntax lit in the editor.",
-  "version": "0.7.0",
+  "description": "DNA in the Markdown preview: ```dna blocks drawn by their Kind (DNA's own and a team's declared ones; game Kinds from a local keepforge with dna.gameKinds) and shown as slides with DNA: Present; explainers that draw themselves from a visual-explainer or visual-explainer-mermaid block — and the syntax lit in the editor.",
+  "version": "0.7.1",
   "publisher": "ruinosus",
   "license": "MIT",
   "repository": {
@@ -100,6 +100,16 @@
         }
       }
     ],
+    "configuration": {
+      "title": "DNA",
+      "properties": {
+        "dna.gameKinds": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "The path of a local `keepforge-dna.global.js` (from a keepforge install on this machine): its game Kinds are drawn in the preview and in **DNA: Present**. Empty: only DNA's own Kinds and the ones a team declares."
+        }
+      }
+    },
     "commands": [
       {
         "command": "dna.present",
