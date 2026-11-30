@@ -8,6 +8,6 @@ footer button { min-width: 44px; min-height: 36px; font-size: 18px; border: 0; b
   background: var(--vscode-button-background); color: var(--vscode-button-foreground); }
 /* stepping: the phase or step being told stands out, the rest steps back */
 .dna-stepping .dna-node, .dna-stepping .dna-steps li { opacity: .35; transition: opacity .2s; }
-.dna-stepping .dna-lit { opacity: 1; }
+.dna-stepping .dna-node.dna-lit, .dna-stepping .dna-steps li.dna-lit { opacity: 1; }
 .dna-stepping .dna-node.dna-lit rect { stroke-width: 3.5; }
 .dna-note { margin-top: 20px; font-size: 22px; font-weight: 700; }

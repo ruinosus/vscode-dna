@@ -69,7 +69,7 @@ spec:
 whole, then one slide per phase or step, lit and told. ← and → move; the slides follow the edits.
 
 The drawing comes from DNA's renderer ([ruinosus/dna](https://github.com/ruinosus/dna), `dna-render.global.js` with the
-keepforge Kinds), copied into `vendor/`.
+keepforge Kinds, [v2.7.0](https://github.com/ruinosus/dna/releases/tag/v2.7.0)), copied into `vendor/`.
 
 Blocks written before DNA — ```` ```chalk-talk ```` and ```` ```chalk-mermaid ```` — still work.
 
