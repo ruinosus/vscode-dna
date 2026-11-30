@@ -1,78 +1,61 @@
-# A pescaria
+# Project risks
 
 ```dna
-apiVersion: github.com/ruinosus/keepforge/v1
-kind: Flow
+apiVersion: github.com/ruinosus/dna/v1
+kind: Table
 metadata:
-  name: pescaria
+  name: risks
 spec:
-  title: Pescaria
-  start: lancar
-  phases:
-    - id: lancar
-      secs: 0.8
-      input: segurar
-      camera: {shot: over-shoulder, fov: 70}
-      next: [espera]
-    - id: espera
-      secs: "3-9"
-      camera: {shot: wide, fov: 80}
-      next: [fisgada]
-    - id: fisgada
-      secs: 1.2
-      input: tocar
-      camera: {shot: close, fov: 50}
-      next: [puxar, escape]
-    - id: puxar
-      secs: "2-6"
-      input: segurar
-      camera: {shot: close, fov: 50}
-      next: [captura, escape]
-    - id: captura
-      secs: 1.5
-      camera: {shot: wide, fov: 70}
-      end: true
-    - id: escape
-      secs: 1
-      end: true
+  title: Project risks
+  of: Risk
+  columns:
+    id: id*
+    risk: text*
+    likelihood: enum low|medium|high*
+    impact: {type: integer, min: 1, max: 5, required: true}
+  rows:
+    - {id: r1, risk: The vendor delays the API, likelihood: medium, impact: 4}
+    - {id: r2, risk: The migration loses data, likelihood: low, impact: 5}
+    - {id: r3, risk: The team has no QA in December, likelihood: high, impact: 3}
 ```
 
-# A primeira cioba
+# A decision record
 
 ```dna
-apiVersion: github.com/ruinosus/keepforge/v1
-kind: Quest
+apiVersion: github.com/ruinosus/dna/v1
+kind: Kind
 metadata:
-  name: primeira-cioba
+  name: decision
 spec:
-  title: Primeira cioba
-  giver: Zé
-  requires:
-    - primeira-pescaria
-  steps:
-    - {goal: go, target: recife}
-    - {goal: fish, target: cioba, count: 3}
-    - {goal: deliver, target: cioba, count: 3}
-  reward:
-    xp: 50
-    coins: 20
-    item: isca-de-camarao
+  title: The team's decision record
+  name: Decision
+  owner: github.com/example/team/v1
+  fields:
+    decisions:
+      type: list
+      key: id
+      of:
+        type: object
+        fields:
+          id: id*
+          title: text*
+          status: enum proposed|accepted|superseded*
 ```
 
-# Um texto com erro
+# A text with an error
 
 ```dna
-apiVersion: github.com/ruinosus/keepforge/v1
-kind: Flow
+apiVersion: github.com/ruinosus/dna/v1
+kind: Table
 metadata:
-  name: pescaria
+  name: risks
 spec:
-  title: Pescaria
-  start: lancar
-  phases:
-    - id: lancar
-      secs: rapido
-      next: [espera]
+  title: Project risks
+  columns:
+    id: id*
+    impact: {type: integer, min: 1, max: 5}
+  rows:
+    - {id: r1, impact: 9}
 ```
 
 ```js

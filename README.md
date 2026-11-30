@@ -47,31 +47,35 @@ mistake in the text shows its line where the explainer would be. Everything runs
 ## DNA notation: ```` ```dna ````
 
 A ```` ```dna ```` block — a DNA text, `apiVersion`, `kind`, `metadata`, `spec` — is checked against its Kind and drawn by it,
-like a ```` ```mermaid ```` block on a page: a **Flow** as its phases and arrows, a **Quest** as its steps and reward. A text
-the Kind refuses shows each line to fix, all at once.
+like a ```` ```mermaid ```` block on a page: a **Table** as its rows, a Kind a team declares as its fields. A text the
+Kind refuses shows each line to fix, all at once.
 
 ````markdown
 ```dna
-apiVersion: github.com/ruinosus/keepforge/v1
-kind: Quest
+apiVersion: github.com/ruinosus/dna/v1
+kind: Table
 metadata:
-  name: primeira-cioba
+  name: risks
 spec:
-  title: Primeira cioba
-  giver: Zé
-  steps:
-    - {goal: fish, target: cioba, count: 3}
-  reward: {xp: 50}
+  title: Project risks
+  columns:
+    id: id*
+    risk: text*
+    impact: {type: integer, min: 1, max: 5}
+  rows:
+    - {id: r1, risk: The vendor delays the API, impact: 4}
 ```
 ````
 
 **DNA: Present** (the ▶ on the editor's title, in a Markdown file or a `.dna.yaml`) shows the DNA as slides: each block
-whole, then one slide per phase or step, lit and told. ← and → move; the slides follow the edits.
+whole, then one slide per item its Kind tells (a Table's row…), lit and told. ← and → move; the slides follow the edits.
 
 The drawing comes from DNA's renderer ([ruinosus/dna](https://github.com/ruinosus/dna)
-[v2.14.0](https://github.com/ruinosus/dna/releases/tag/v2.14.0): `dna-render.global.js`, and `dna-games.global.js` with
-the game Kinds — Flow, Quest, Fishing, Album, Map, Event, Save…), copied into `vendor/`. DNA's names are English since
-2.13.0: a block written with the old ones (Fluxo, `goal: pescar`…) is refused with the hint `run dna migrate-names`.
+[v2.14.1](https://github.com/ruinosus/dna/releases/tag/v2.14.1), `dna-render.global.js`, copied into `vendor/`): DNA's own
+Kinds (a Table, a Pack) and the ones a team declares (`kind: Kind`). The extension carries no game Kind. To draw them,
+set **`dna.gameKinds`** to a local `keepforge-dna.global.js` (from a keepforge install on this machine); it is loaded
+after the renderer. DNA's names are English since 2.13.0: a block with the old ones is refused with the hint
+`run dna migrate-names`.
 
 Blocks written before DNA — ```` ```chalk-talk ```` and ```` ```chalk-mermaid ```` — still work.
 
